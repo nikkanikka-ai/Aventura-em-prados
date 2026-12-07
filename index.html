@@ -2,75 +2,307 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Aventura em Prados - D&D 5e</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura em Prados - RPG Tático D&D 5e</title>
   <style>
-    body { font-family: sans-serif; background: #1e1e24; color: #f0f0f0; max-width: 600px; margin: 30px auto; padding: 20px; }
-    .caixa { background: #2b2b36; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
-    select, button { padding: 10px; font-size: 16px; margin-top: 8px; width: 100%; border-radius: 5px; border: none; }
-    button { background: #4caf50; color: white; font-weight: bold; cursor: pointer; }
-    button:hover { background: #45a049; }
-    #log { background: #141418; padding: 12px; border-radius: 5px; min-height: 80px; font-family: monospace; line-height: 1.5; }
+    :root {
+      --bg-color: #121214;
+      --card-bg: #1e1e24;
+      --accent: #e5a93c;
+      --text: #e1e1e6;
+      --grid-border: #323238;
+      --grid-bg: #202024;
+      --move-range: #2b4c7e;
+      --attack-range: #7a2b2b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text); padding: 20px; display: flex; flex-direction: column; align-items: center; }
+
+    h1 { color: var(--accent); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+
+    .container { width: 100%; max-width: 1000px; }
+
+    /* TELA DE CRIAÇÃO */
+    #tela-criacao { background: var(--card-bg); padding: 25px; border-radius: 8px; border: 1px solid var(--accent); }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; color: var(--accent); }
+    input, select { width: 100%; padding: 10px; background: #121214; border: 1px solid #444; color: var(--text); border-radius: 4px; }
+    
+    .stats-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; background: #121214; padding: 15px; border-radius: 6px; }
+    .stat-box { text-align: center; }
+    .stat-box span { font-size: 0.8rem; color: #aaa; }
+    .stat-box div { font-size: 1.2rem; font-weight: bold; color: var(--accent); }
+
+    button { width: 100%; padding: 12px; background: var(--accent); color: #000; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+    button:hover { filter: brightness(1.1); }
+    button:disabled { background: #555; color: #888; cursor: not-allowed; }
+
+    /* TELA DE JOGO */
+    #tela-jogo { display: none; grid-template-columns: 1fr 320px; gap: 20px; }
+    
+    /* GRADE DE COMBATE */
+    .grid-container { display: flex; flex-direction: column; align-items: center; }
+    #grid-mapa { display: grid; grid-template-columns: repeat(8, 55px); grid-template-rows: repeat(8, 55px); gap: 2px; background: var(--grid-border); padding: 2px; border-radius: 4px; }
+    .cell { background: var(--grid-bg); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; cursor: pointer; user-select: none; position: relative; }
+    .cell.alcance-movimento { background: var(--move-range); }
+    .cell.alcance-ataque { background: var(--attack-range); }
+    .cell-hp { position: absolute; bottom: 2px; font-size: 0.65rem; background: rgba(0,0,0,0.7); padding: 1px 3px; border-radius: 2px; color: #fff; }
+
+    /* PAINEL LATERAL */
+    .painel-lateral { display: flex; flex-direction: column; gap: 15px; }
+    .painel-box { background: var(--card-bg); padding: 15px; border-radius: 8px; border: 1px solid #333; }
+    .painel-box h3 { color: var(--accent); margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid #333; padding-bottom: 5px; }
+
+    .historico-log { height: 200px; overflow-y: auto; font-size: 0.85rem; background: #121214; padding: 10px; border-radius: 4px; display: flex; flex-direction: column; gap: 6px; }
+    .log-item { border-left: 3px solid var(--accent); padding-left: 6px; line-height: 1.3; }
+    .log-item.dano { border-color: #e53935; }
+    .log-item.turno { border-color: #2196f3; font-weight: bold; }
+
+    .acoes-turnos { display: flex; gap: 10px; margin-top: 10px; }
+    .btn-acao { padding: 8px; font-size: 0.9rem; }
+
+    @media (max-width: 850px) {
+      #tela-jogo { grid-template-columns: 1fr; }
+      #grid-mapa { grid-template-columns: repeat(8, 42px); grid-template-rows: repeat(8, 42px); }
+      .cell { font-size: 1.3rem; }
+    }
   </style>
 </head>
 <body>
 
-  <h1>⚔️ Aventura em Prados</h1>
-  <p>Protótipo D&D 5e (2014)</p>
+  <div class="container">
+    <h1>Aventura em Prados</h1>
 
-  <div class="caixa">
-    <h3>1. Monte seu Herói</h3>
-    <label>Raça:</label>
-    <select id="select-raca"></select>
-    <label style="display:block; margin-top:10px;">Classe:</label>
-    <select id="select-classe"></select>
-  </div>
+    <!-- TELA 1: CRIAÇÃO DE PERSONAGEM -->
+    <div id="tela-criacao">
+      <h2>Crie seu Herói</h2>
+      <p style="margin-bottom: 15px; color: #aaa;">Escolha sua raça e classe para iniciar a batalha tática em D&D 5e (2014).</p>
+      
+      <div class="form-group">
+        <label for="nome">Nome do Personagem:</label>
+        <input type="text" id="nome" value="Valen" placeholder="Digite o nome...">
+      </div>
 
-  <div class="caixa">
-    <h3>2. Combate: vs Goblin (CA 15 | PV <span id="goblin-pv">7</span>)</h3>
-    <button onclick="atacarGoblin()">🎲 Rolar Ataque (1d20)</button>
-  </div>
+      <div class="form-group">
+        <label for="raca">Raça:</label>
+        <select id="raca" onchange="atualizarAtributos()"></select>
+      </div>
 
-  <div class="caixa">
-    <h3>Registro de Combate</h3>
-    <div id="log">Aguardando ação...</div>
+      <div class="form-group">
+        <label for="classe">Classe:</label>
+        <select id="classe" onchange="atualizarAtributos()"></select>
+      </div>
+
+      <label>Atributos Iniciais (com bônus de raça):</label>
+      <div class="stats-preview">
+        <div class="stat-box"><span>FOR</span><div id="val-for">10</div></div>
+        <div class="stat-box"><span>DES</span><div id="val-des">10</div></div>
+        <div class="stat-box"><span>CON</span><div id="val-con">10</div></div>
+        <div class="stat-box"><span>INT</span><div id="val-int">10</div></div>
+        <div class="stat-box"><span>SAB</span><div id="val-sab">10</div></div>
+        <div class="stat-box"><span>CAR</span><div id="val-car">10</div></div>
+      </div>
+
+      <button onclick="iniciarJogo()">Iniciar Batalha Tática</button>
+    </div>
+
+    <!-- TELA 2: COMBATE TÁTICO EM GRADE -->
+    <div id="tela-jogo">
+      <div class="grid-container">
+        <div id="grid-mapa"></div>
+      </div>
+
+      <div class="painel-lateral">
+        <div class="painel-box">
+          <h3 id="turno-atual-titulo">Turno: -</h3>
+          <div id="status-heroi"></div>
+          <div class="acoes-turnos">
+            <button class="btn-acao" id="btn-mover" onclick="selecionarModo('mover')">Mover</button>
+            <button class="btn-acao" id="btn-atacar" onclick="selecionarModo('atacar')">Atacar</button>
+            <button class="btn-acao" style="background:#555; color:#fff;" onclick="passarTurno()">Passar</button>
+          </div>
+        </div>
+
+        <div class="painel-box">
+          <h3>Log de Combate</h3>
+          <div id="log" class="historico-log"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    let bancoDados = {};
-    let goblinPv = 7;
+    let dadosJogo = null;
+    let heroi = null;
+    let entidades = [];
+    let ordemIniciativa = [];
+    let indiceTurnoAtual = 0;
+    let modoAcao = null; // 'mover' ou 'atacar'
 
-    fetch('data/dados.json')
-      .then(r => r.json())
-      .then(dados => {
-        bancoDados = dados;
-        const selRaca = document.getElementById('select-raca');
-        const selClasse = document.getElementById('select-classe');
-        dados.racas.forEach(r => selRaca.innerHTML += `<option value="${r.id}">${r.nome}</option>`);
-        dados.classes.forEach(c => selClasse.innerHTML += `<option value="${c.id}">${c.nome} (${c.arma_inicial})</option>`);
+    const GRID_SIZE = 8;
+    const atributosBase = { for: 14, des: 14, con: 14, int: 12, sab: 10, car: 8 };
+
+    // Carregar dados.json
+    async function carregarDados() {
+      try {
+        const resp = await fetch('./data/dados.json');
+        dadosJogo = await resp.json();
+        povoarSelects();
+        atualizarAtributos();
+      } catch (e) {
+        alert("Erro ao carregar data/dados.json. Verifique a estrutura do repositório no GitHub.");
+      }
+    }
+
+    function povoarSelects() {
+      const selectRaca = document.getElementById('raca');
+      const selectClasse = document.getElementById('classe');
+
+      for (let key in dadosJogo.racas) {
+        selectRaca.innerHTML += `<option value="${key}">${dadosJogo.racas[key].nome}</option>`;
+      }
+      for (let key in dadosJogo.classes) {
+        selectClasse.innerHTML += `<option value="${key}">${dadosJogo.classes[key].nome}</option>`; } }  function calcMod(valor) { return Math.floor((valor - 10) / 2); }  function atualizarAtributos() { if (!dadosJogo) return; const racaKey = document.getElementById('raca').value; const raca = dadosJogo.racas[racaKey];  for (let atr in atributosBase) { const total = atributosBase[atr] + (raca.atributosBonus[atr] \vert{}\vert{} 0); document.getElementById(`val-${atr}`).innerText = `${total} (${calcMod(total) >= 0 ? '+' : ''}${calcMod(total)})`; } }  function rolarDado(lados) { return Math.floor(Math.random() * lados) + 1; }  function rolarExpressao(exp) { const [qtd, lados] = exp.split('d').map(Number); let total = 0; for (let i = 0; i < qtd; i++) total += rolarDado(lados); return total; }  function iniciarJogo() { const nome = document.getElementById('nome').value \vert{}\vert{} 'Herói'; const racaKey = document.getElementById('raca').value; const classeKey = document.getElementById('classe').value;  const raca = dadosJogo.racas[racaKey]; const classe = dadosJogo.classes[classeKey];  const attrs = {}; for (let atr in atributosBase) { attrs[atr] = atributosBase[atr] + (raca.atributosBonus[atr] \vert{}\vert{} 0); }  const modCon = calcMod(attrs.con); const hpMax = classe.dadoVida + modCon;  heroi = { id: 'heroi', nome: nome, tipo: 'jogador', icone: '⚔️', hpMax: hpMax, hp: hpMax, ca: classe.caBase + calcMod(attrs.des), deslocamento: raca.deslocamento, atributos: attrs, classe: classe, x: 1, y: 6 };  entidades = [heroi];  // Gerar Inimigos do JSON const monstroSorteado = dadosJogo.monstros[Math.floor(Math.random() * dadosJogo.monstros.length)]; entidades.push({ ...monstroSorteado, id: 'inimigo1', tipo: 'inimigo', hp: monstroSorteado.hpMax, x: 6, y: 1 });  document.getElementById('tela-criacao').style.display = 'none'; document.getElementById('tela-jogo').style.display = 'grid';  gerarGrid(); iniciarCombate(); }  function gerarGrid() { const gridEl = document.getElementById('grid-mapa'); gridEl.innerHTML = ''; for (let y = 0; y < GRID_SIZE; y++) { for (let x = 0; x < GRID_SIZE; x++) { const cell = document.createElement('div'); cell.className = 'cell'; cell.dataset.x = x; cell.dataset.y = y; cell.onclick = () => clicarCelula(x, y); gridEl.appendChild(cell); } } renderizarEntidades(); }  function renderizarEntidades() { document.querySelectorAll('.cell').forEach(c => { c.innerHTML = ''; c.classList.remove('alcance-movimento', 'alcance-ataque'); });  entidades.forEach(e => { if (e.hp <= 0) return; const cell = document.querySelector(`.cell[data-x="${e.x}"][data-y="${e.y}"]`); if (cell) { cell.innerHTML = `<span>${e.icone}</span><div class="cell-hp">${e.hp}/${e.hpMax}</div>`;
+        }
       });
 
-    function atacarGoblin() {
-      const classe = bancoDados.classes.find(c => c.id === document.getElementById('select-classe').value);
-      const goblin = bancoDados.monstros[0];
-      const d20 = Math.floor(Math.random() * 20) + 1;
-      const totalAtaque = d20 + classe.bonus_ataque;
-      const log = document.getElementById('log');
+      atualizarPainelStatus();
+    }
 
-      if (d20 === 1) {
-        log.innerHTML = `❌ Falha Crítica (1 natural)! Você errou o Goblin.`;
+    function iniciarCombate() {
+      adicionarLog("Batalha iniciada! Rolando iniciativa (d20 + mod Destreza)...");
+      
+      ordemIniciativa = entidades.map(e => {
+        const modDes = e.tipo === 'jogador' ? calcMod(e.atributos.des) : e.modIniciativa;
+        const roll = rolarDado(20);
+        return { entidade: e, iniciativa: roll + modDes };
+      }).sort((a, b) => b.iniciativa - a.iniciativa);
+
+      ordemIniciativa.forEach(i => {
+        adicionarLog(`${i.entidade.nome} rolou${i.iniciativa} na iniciativa.`);
+      });
+
+      indiceTurnoAtual = 0;
+      executarTurno();
+    }
+
+    function executarTurno() {
+      const atual = ordemIniciativa[indiceTurnoAtual].entidade;
+      if (atual.hp <= 0) {
+        passarTurno();
         return;
       }
 
-      if (totalAtaque >= goblin.ca || d20 === 20) {
-        let dano = Math.floor(Math.random() * classe.dado_dano) + 1 + classe.bonus_dano;
-        if (d20 === 20) dano += Math.floor(Math.random() * classe.dado_dano) + 1;
-        goblinPv = Math.max(0, goblinPv - dano);
-        document.getElementById('goblin-pv').innerText = goblinPv;
-        log.innerHTML = `⚔️ <b>ACERTOU!</b> (${d20} + ${classe.bonus_ataque} = <b>${totalAtaque}</b> vs CA ${goblin.ca})<br>💥 Causou <b>${dano} de dano</b> com ${classe.arma_inicial}!` + (goblinPv === 0 ? `<br>🏆 <b>Goblin derrotado!</b>` : ``);
-      } else {
-        log.innerHTML = `🛡️ <b>ERROU!</b> (${d20} + ${classe.bonus_ataque} = <b>${totalAtaque}</b> vs CA ${goblin.ca})`;
+      adicionarLog(`--- Turno de: ${atual.nome} ---`, 'turno');
+      document.getElementById('turno-atual-titulo').innerText = `Turno: ${atual.nome}`;  if (atual.tipo === 'inimigo') { desabilitarBotoesAcao(true); setTimeout(() => turnoIA(atual), 1000); } else { desabilitarBotoesAcao(false); selecionarModo('mover'); } }  function passarTurno() { modoAcao = null; limparDestaques(); indiceTurnoAtual = (indiceTurnoAtual + 1) \% ordemIniciativa.length; executarTurno(); }  function desabilitarBotoesAcao(desabilitar) { document.getElementById('btn-mover').disabled = desabilitar; document.getElementById('btn-atacar').disabled = desabilitar; }  function selecionarModo(modo) { modoAcao = modo; limparDestaques();  const atual = ordemIniciativa[indiceTurnoAtual].entidade; if (atual.tipo !== 'jogador') return;  if (modo === 'mover') { destacarAlcanceMovimento(atual); } else if (modo === 'atacar') { const alcance = atual.classe.alcance; destacarAlcanceAtaque(atual.x, atual.y, alcance); } }  function limparDestaques() { document.querySelectorAll('.cell').forEach(c => { c.classList.remove('alcance-movimento', 'alcance-ataque'); }); }  function distancia(x1, y1, x2, y2) { return Math.max(Math.abs(x1 - x2), Math.abs(y1 - y2)); // Regra de grid D&D 5e }  function destacarAlcanceMovimento(e) { document.querySelectorAll('.cell').forEach(cell => { const x = parseInt(cell.dataset.x); const y = parseInt(cell.dataset.y); const dist = distancia(e.x, e.y, x, y); const ocupado = entidades.some(ent => ent.hp > 0 && ent.x === x && ent.y === y);  if (dist <= e.deslocamento && !ocupado) { cell.classList.add('alcance-movimento'); } }); }  function destacarAlcanceAtaque(origenX, origenY, alcance) { document.querySelectorAll('.cell').forEach(cell => { const x = parseInt(cell.dataset.x); const y = parseInt(cell.dataset.y); const dist = distancia(origenX, origenY, x, y);  if (dist <= alcance && dist > 0) { cell.classList.add('alcance-ataque'); } }); }  function clicarCelula(x, y) { const atacante = ordemIniciativa[indiceTurnoAtual].entidade; if (atacante.tipo !== 'jogador') return;  if (modoAcao === 'mover') { const dist = distancia(atacante.x, atacante.y, x, y); const ocupado = entidades.some(e => e.hp > 0 && e.x === x && e.y === y);  if (dist <= atacante.deslocamento && !ocupado) { atacante.x = x; atacante.y = y; renderizarEntidades(); adicionarLog(`${atacante.nome} moveu-se no campo de batalha.`);
+          selecionarModo('atacar');
+        }
+      } else if (modoAcao === 'atacar') {
+        const alvo = entidades.find(e => e.hp > 0 && e.x === x && e.y === y && e.id !== atacante.id);
+        if (alvo) {
+          const dist = distancia(atacante.x, atacante.y, alvo.x, alvo.y);
+          if (dist <= atacante.classe.alcance) {
+            resolverAtaqueJogador(atacante, alvo);
+          }
+        }
       }
     }
+
+    function resolverAtaqueJogador(atacante, alvo) {
+      const modAtributo = calcMod(atacante.atributos[atacante.classe.atributoAtaque]);
+      const roll = rolarDado(20);
+      const totalAtaque = roll + modAtributo + 2; // +2 Bônus de Proficiência nível 1
+
+      adicionarLog(`${atacante.nome} usa${atacante.classe.nomeAtaque} contra ${alvo.nome}!`); adicionarLog(`Ataque: d20(${roll}) + Mod(${modAtributo + 2}) =${totalAtaque} vs CA ${alvo.ca}`);  if (roll === 20 \vert{}\vert{} totalAtaque >= alvo.ca) { let dano = rolarExpressao(atacante.classe.dadoDano) + modAtributo; if (roll === 20) { dano += rolarExpressao(atacante.classe.dadoDano); // Acerto Crítico adicionarLog("ACERTO CRÍTICO! 💥", 'dano'); } alvo.hp -= dano; adicionarLog(`Acertou! Causou ${dano} de dano em ${alvo.nome}.`, 'dano');  if (alvo.hp <= 0) { alvo.hp = 0; adicionarLog(`${alvo.nome} foi derrotado! 💀`);
+        }
+      } else {
+        adicionarLog("O ataque errou!");
+      }
+
+      renderizarEntidades();
+      verificarFimDeJogo();
+      passarTurno();
+    }
+
+    function turnoIA(inimigo) {
+      const dist = distancia(inimigo.x, inimigo.y, heroi.x, heroi.y);
+
+      // Se não estiver no alcance de ataque, move-se em direção ao herói
+      if (dist > inimigo.alcance) {
+        const dx = Math.sign(heroi.x - inimigo.x);
+        const dy = Math.sign(heroi.y - inimigo.y);
+
+        const novoX = inimigo.x + dx;
+        const novoY = inimigo.y + dy;
+
+        const ocupado = entidades.some(e => e.hp > 0 && e.x === novoX && e.y === novoY);
+        if (!ocupado) {
+          inimigo.x = novoX;
+          inimigo.y = novoY;
+          renderizarEntidades();
+          adicionarLog(`${inimigo.nome} se aproximou do herói.`);
+        }
+      }
+
+      // Ataca se estiver no alcance
+      const novaDist = distancia(inimigo.x, inimigo.y, heroi.x, heroi.y);
+      if (novaDist <= inimigo.alcance && heroi.hp > 0) {
+        const roll = rolarDado(20);
+        const totalAtaque = roll + inimigo.bonusAtaque;
+
+        adicionarLog(`${inimigo.nome} ataca ${heroi.nome} com${inimigo.nomeAtaque}!`);
+        adicionarLog(`Ataque: d20(${roll}) + Bônus(${inimigo.bonusAtaque}) = ${totalAtaque} vs CA${heroi.ca}`);
+
+        if (roll === 20 || totalAtaque >= heroi.ca) {
+          let dano = rolarExpressao(inimigo.dadoDano) + inimigo.bonusDano;
+          if (roll === 20) dano += rolarExpressao(inimigo.dadoDano);
+          
+          heroi.hp -= dano;
+          adicionarLog(`O inimigo acertou! Você recebeu ${dano} de dano!`, 'dano');
+
+          if (heroi.hp <= 0) {
+            heroi.hp = 0;
+            adicionarLog("Você foi derrotado em combate! 🪦", 'dano');
+          }
+        } else {
+          adicionarLog(`${inimigo.nome} errou o ataque!`);
+        }
+      }
+
+      renderizarEntidades();
+      verificarFimDeJogo();
+      passarTurno();
+    }
+
+    function verificarFimDeJogo() {
+      if (heroi.hp <= 0) {
+        setTimeout(() => alert("Fim de Jogo! Seu herói caiu em combate."), 300);
+      } else if (entidades.filter(e => e.tipo === 'inimigo').every(e => e.hp <= 0)) {
+        setTimeout(() => alert("Vitória! Você derrotou todos os inimigos em Prados!"), 300);
+      }
+    }
+
+    function atualizarPainelStatus() {
+      if (!heroi) return;
+      document.getElementById('status-heroi').innerHTML = `
+        <p><strong>${heroi.nome}</strong> (${heroi.classe.nome})</p>
+        <p>❤️ HP: <strong>${heroi.hp}/${heroi.hpMax}</strong></p>
+        <p>🛡️ CA: <strong>${heroi.ca}</strong> \vert{} 👟 Desl: <strong>${heroi.deslocamento} qdos</strong></p>
+      `;
+    }
+
+    function adicionarLog(texto, tipo = '') {
+      const logEl = document.getElementById('log');
+      const item = document.createElement('div');
+      item.className = `log-item ${tipo}`;
+      item.innerText = texto;
+      logEl.appendChild(item);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    // Inicialização ao carregar página
+    window.onload = carregarDados;
   </script>
 </body>
 </html>
