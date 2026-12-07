@@ -1,0 +1,38 @@
+{
+  "guerreiro": {
+    "nome": "Guerreiro",
+    "dadoVida": 10,
+    "caBase": 16,
+    "atributoAtaque": "for",
+    "alcance": 1,
+    "dadoDano": "1d8",
+    "nomeAtaque": "Ataque com Espada Longa"
+  },
+  "ladino": {
+    "nome": "Ladino",
+    "dadoVida": 8,
+    "caBase": 14,
+    "atributoAtaque": "des",
+    "alcance": 1,
+    "dadoDano": "1d6",
+    "nomeAtaque": "Ataque com Adaga"
+  },
+  "clerigo": {
+    "nome": "Clérigo",
+    "dadoVida": 8,
+    "caBase": 15,
+    "atributoAtaque": "sab",
+    "alcance": 1,
+    "dadoDano": "1d6",
+    "nomeAtaque": "Ataque com Maça"
+  },
+  "mago": {
+    "nome": "Mago",
+    "dadoVida": 6,
+    "caBase": 12,
+    "atributoAtaque": "int",
+    "alcance": 5,
+    "dadoDano": "1d10",
+    "nomeAtaque": "Truque: Raio de Fogo"
+  }
+}
