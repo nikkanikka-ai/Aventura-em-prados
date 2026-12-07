@@ -1,7 +1,6 @@
 /**
  * js/main.js
- * Ponto de entrada do jogo. Carrega os JSONs de regras,
- * inicializa o herói e os monstros e conecta o Grid.
+ * Ponto de entrada do jogo.
  */
 
 const Main = {
@@ -33,7 +32,6 @@ const Main = {
   },
 
   iniciarPartidaTeste() {
-    // 1. Criar Herói de Teste (Valen - Humano Guerreiro)
     const racaHumano = this.racas.humano;
     const classeGuerreiro = this.classes.guerreiro;
 
@@ -61,11 +59,9 @@ const Main = {
       corFundo: '#2b2612'
     });
 
-    // Posição inicial no grid (Coluna 2, Linha 8)
     this.heroi.x = 1;
     this.heroi.y = 7;
 
-    // 2. Criar Inimigo de Teste (Goblin)
     const monstroModelo = this.monstros.find(m => m.id === 'goblin') || this.monstros[0];
     const goblin = {
       id: 'inimigo-1',
@@ -88,18 +84,8 @@ const Main = {
 
     const listaEntidades = [this.heroi, goblin];
 
-    // 3. Atualizar Interface e Canvas
     Grid.definirEntidades(listaEntidades);
-    Grid.atualizarStatusPainel(this.heroi);
-
-    document.getElementById('turno-titulo').innerText = `Turno: ${this.heroi.nome}`;
-    
-    // Ativar botões de ação
-    document.getElementById('btn-mover').disabled = false;
-    document.getElementById('btn-atacar').disabled = false;
-    document.getElementById('btn-passar').disabled = false;
-
-    Grid.adicionarLog(`Partida iniciada! Mova ${this.heroi.nome} clicando nos quadrados destacados em azul.`);
+    Combate.iniciarCombate(listaEntidades);
   }
 };
 
