@@ -3,9 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <title>Aventura em Prados - D&D 5e</title>
+  <style>
+    body { font-family: sans-serif; background: #1e1e24; color: #f0f0f0; max-width: 600px; margin: 30px auto; padding: 20px; }
+    .caixa { background: #2b2b36; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+    select, button { padding: 10px; font-size: 16px; margin-top: 8px; width: 100%; border-radius: 5px; border: none; }
+    button { background: #4caf50; color: white; font-weight: bold; cursor: pointer; }
+    button:hover { background: #45a049; }
+    #log { background: #141418; padding: 12px; border-radius: 5px; min-height: 80px; font-family: monospace; line-height: 1.5; }
+  </style>
 </head>
 <body>
-  <h1>Aventura em Prados</h1>
-  <p>Sistema D&D 5e (2014) - Em construção!</p>
+
+  <h1>⚔️ Aventura em Prados</h1>
+  <p>Protótipo D&D 5e (2014)</p>
+
+  <div class="caixa">
+    <h3>1. Monte seu Herói</h3>
+    <label>Raça:</label>
+    <select id="select-raca"></select>
+    <label style="display:block; margin-top:10px;">Classe:</label>
+    <select id="select-classe"></select>
+  </div>
+
+  <div class="caixa">
+    <h3>2. Combate: vs Goblin (CA 15 | PV <span id="goblin-pv">7</span>)</h3>
+    <button onclick="atacarGoblin()">🎲 Rolar Ataque (1d20)</button>
+  </div>
+
+  <div class="caixa">
+    <h3>Registro de Combate</h3>
+    <div id="log">Aguardando ação...</div>
+  </div>
+
+  <script>
+    let bancoDados = {};
+    let goblinPv = 7;
+
+    fetch('data/dados.json')
+      .then(r => r.json())
+      .then(dados => {
+        bancoDados = dados;
+        const selRaca = document.getElementById('select-raca');
+        const selClasse = document.getElementById('select-classe');
+        dados.racas.forEach(r => selRaca.innerHTML += `<option value="${r.id}">${r.nome}</option>`);
+        dados.classes.forEach(c => selClasse.innerHTML += `<option value="${c.id}">${c.nome} (${c.arma_inicial})</option>`);
+      });
+
+    function atacarGoblin() {
+      const classe = bancoDados.classes.find(c => c.id === document.getElementById('select-classe').value);
+      const goblin = bancoDados.monstros[0];
+      const d20 = Math.floor(Math.random() * 20) + 1;
+      const totalAtaque = d20 + classe.bonus_ataque;
+      const log = document.getElementById('log');
+
+      if (d20 === 1) {
+        log.innerHTML = `❌ Falha Crítica (1 natural)! Você errou o Goblin.`;
+        return;
+      }
+
+      if (totalAtaque >= goblin.ca || d20 === 20) {
+        let dano = Math.floor(Math.random() * classe.dado_dano) + 1 + classe.bonus_dano;
+        if (d20 === 20) dano += Math.floor(Math.random() * classe.dado_dano) + 1;
+        goblinPv = Math.max(0, goblinPv - dano);
+        document.getElementById('goblin-pv').innerText = goblinPv;
+        log.innerHTML = `⚔️ <b>ACERTOU!</b> (${d20} + ${classe.bonus_ataque} = <b>${totalAtaque}</b> vs CA ${goblin.ca})<br>💥 Causou <b>${dano} de dano</b> com ${classe.arma_inicial}!` + (goblinPv === 0 ? `<br>🏆 <b>Goblin derrotado!</b>` : ``);
+      } else {
+        log.innerHTML = `🛡️ <b>ERROU!</b> (${d20} + ${classe.bonus_ataque} = <b>${totalAtaque}</b> vs CA ${goblin.ca})`;
+      }
+    }
+  </script>
 </body>
 </html>
