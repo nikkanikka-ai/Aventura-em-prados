@@ -40,14 +40,16 @@
         <div class="panel-box log-box">
           <h3>Registro de Combate</h3>
           <div id="combat-log" class="log-content">
-            <div class="log-entry system">Sistema inicializado. Tabuleiro 12x10 pronto.</div>
+            <div class="log-entry system">Sistema inicializado. Motor de dados e fichas D&D 5e prontos.</div>
           </div>
         </div>
       </aside>
     </main>
   </div>
 
-  <!-- Scripts do Jogo -->
+  <!-- Scripts do Jogo (na ordem correta de dependência) -->
+  <script src="js/dados.js"></script>
+  <script src="js/ficha.js"></script>
   <script src="js/grid.js"></script>
 </body>
 </html>
