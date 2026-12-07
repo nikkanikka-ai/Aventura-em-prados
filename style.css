@@ -1,0 +1,197 @@
+:root {
+  --bg-dark: #0a0a0d;
+  --panel-bg: #14141c;
+  --panel-border: #282836;
+  --accent-gold: #e5a93c;
+  --accent-gold-hover: #ffbe4a;
+  --text-main: #e1e1e6;
+  --text-muted: #888896;
+  --danger: #e53935;
+  --info: #448aff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1150px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 10px;
+}
+
+.game-header h1 {
+  color: var(--accent-gold);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.game-header .sub-title {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: auto 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Canvas Wrapper */
+.canvas-section {
+  display: flex;
+  justify-content: center;
+}
+
+.canvas-wrapper {
+  background-color: #000;
+  padding: 6px;
+  border-radius: 8px;
+  border: 2px solid var(--panel-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+#mapaCanvas {
+  display: block;
+  border-radius: 4px;
+  cursor: crosshair;
+}
+
+/* Sidebar e Painéis */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-box {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.panel-box h2, .panel-box h3 {
+  color: var(--accent-gold);
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 6px;
+}
+
+.status-card {
+  background-color: #0c0c12;
+  border-left: 3px solid var(--accent-gold);
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+  min-height: 70px;
+}
+
+.placeholder-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-action {
+  padding: 10px 12px;
+  background-color: var(--accent-gold);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.btn-action:hover:not(:disabled) {
+  background-color: var(--accent-gold-hover);
+  transform: translateY(-1px);
+}
+
+.btn-action:disabled {
+  background-color: #2a2a36;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  grid-column: span 2;
+  background-color: #242432;
+  color: var(--text-main);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #323244;
+}
+
+/* Log de Combate */
+.log-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.log-content {
+  height: 260px;
+  overflow-y: auto;
+  background-color: #0c0c12;
+  border: 1px solid #1c1c28;
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.log-entry {
+  border-left: 3px solid var(--accent-gold);
+  padding-left: 6px;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.log-entry.system {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+}
