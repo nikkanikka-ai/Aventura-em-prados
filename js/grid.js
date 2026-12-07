@@ -7,13 +7,13 @@
 const Grid = {
   COLS: 12,
   ROWS: 10,
-  TILE_SIZE: 64, // Pixels por quadrado
+  TILE_SIZE: 64,
   canvas: null,
   ctx: null,
   hoverCell: null,
   entidades: [],
   unidadeSelecionada: null,
-  modoAcao: 'mover', // 'mover' ou 'atacar'
+  modoAcao: 'mover',
   aoMoverUnidade: null,
 
   init() {
@@ -21,7 +21,6 @@ const Grid = {
     if (!this.canvas) return;
     this.ctx = this.canvas.getContext('2d');
 
-    // Ouvintes de eventos do mouse no Canvas
     this.canvas.addEventListener('mousemove', (e) => this.lidarMouseMove(e));
     this.canvas.addEventListener('mouseleave', () => this.lidarMouseLeave());
     this.canvas.addEventListener('click', (e) => this.lidarClique(e));
@@ -32,7 +31,7 @@ const Grid = {
   definirEntidades(lista) {
     this.entidades = lista;
     if (lista.length > 0) {
-      this.unidadeSelecionada = lista[0]; // Herói selecionado por padrão
+      this.unidadeSelecionada = lista[0];
     }
     this.desenhar();
   },
@@ -60,7 +59,6 @@ const Grid = {
   },
 
   calcularDistancia(x1, y1, x2, y2) {
-    // Distância de grade D&D 5e (movimento diagonal = 1 quadrado)
     return Math.max(Math.abs(x1 - x2), Math.abs(y1 - y2));
   },
 
@@ -75,7 +73,7 @@ const Grid = {
 
     const entidadeNoQuadrado = this.entidades.find(e => e.hpAtual > 0 && e.x === col && e.y === row);
 
-    // Mover unidade ao clicar em quadrado azul destacado
+    // Mover unidade
     if (this.modoAcao === 'mover' && u && u.tipo === 'jogador') {
       const dist = this.calcularDistancia(u.x, u.y, col, row);
       const ocupado = this.celulaEstaOcupada(col, row);
@@ -86,7 +84,7 @@ const Grid = {
         u.x = col;
         u.y = row;
         
-        this.adicionarLog(`${u.nome} moveu-se para a célula (${col + 1}, ${row + 1}).`);
+        this.adicionarLog(`${u.nome} moveu-se para (${col + 1}, ${row + 1}).`);
         this.desenhar();
 
         if (typeof this.aoMoverUnidade === 'function') {
@@ -96,21 +94,32 @@ const Grid = {
       }
     }
 
+    // Atacar unidade
+    if (this.modoAcao === 'atacar' && u && u.tipo === 'jogador') {
+      const alcance = u.classeKey && Main.classes ? (Main.classes[u.classeKey]?.alcance || 1) : 1;
+      if (entidadeNoQuadrado && entidadeNoQuadrado.id !== u.id) {
+        const dist = this.calcularDistancia(u.x, u.y, col, row);
+        if (dist <= alcance) {
+          if (typeof Combate !== 'undefined' && Combate.combateAtivo) {
+            Combate.executarAtaque(u, entidadeNoQuadrado);
+            Combate.passarTurno();
+          }
+          return;
+        }
+      }
+    }
+
     if (entidadeNoQuadrado) {
       this.atualizarStatusPainel(entidadeNoQuadrado);
-      this.adicionarLog(`Selecionado: ${entidadeNoQuadrado.nome} (PV: ${entidadeNoQuadrado.hpAtual}/${entidadeNoQuadrado.hpMax}, CA: ${entidadeNoQuadrado.ca})`);
-    } else {
-      this.adicionarLog(`Célula vazia: Coluna ${col + 1}, Linha ${row + 1}`);
     }
   },
 
   desenhar() {
     if (!this.ctx) return;
 
-    // Limpa o Canvas
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-    // 1. Fundo e textura do piso de pedra
+    // 1. Piso
     for (let row = 0; row < this.ROWS; row++) {
       for (let col = 0; col < this.COLS; col++) {
         const x = col * this.TILE_SIZE;
@@ -129,43 +138,57 @@ const Grid = {
       }
     }
 
-    // 2. Destaque de Alcance de Movimento (Azul)
+    // 2. Destaques
     const u = this.unidadeSelecionada;
-    if (u && u.hpAtual > 0 && this.modoAcao === 'mover') {
-      for (let row = 0; row < this.ROWS; row++) {
-        for (let col = 0; col < this.COLS; col++) {
-          const dist = this.calcularDistancia(u.x, u.y, col, row);
-          const ocupado = this.celulaEstaOcupada(col, row);
+    if (u && u.hpAtual > 0) {
+      if (this.modoAcao === 'mover') {
+        for (let row = 0; row < this.ROWS; row++) {
+          for (let col = 0; col < this.COLS; col++) {
+            const dist = this.calcularDistancia(u.x, u.y, col, row);
+            const ocupado = this.celulaEstaOcupada(col, row);
 
-          if (dist <= u.deslocamento && !ocupado) {
-            const x = col * this.TILE_SIZE;
-            const y = row * this.TILE_SIZE;
-
-            this.ctx.fillStyle = 'rgba(43, 76, 126, 0.45)';
-            this.ctx.fillRect(x + 1, y + 1, this.TILE_SIZE - 2, this.TILE_SIZE - 2);
-
-            this.ctx.strokeStyle = '#448aff';
-            this.ctx.lineWidth = 2;
-            this.ctx.strokeRect(x + 2, y + 2, this.TILE_SIZE - 4, this.TILE_SIZE - 4);
+            if (dist <= u.deslocamento && !ocupado) {
+              const x = col * this.TILE_SIZE;
+              const y = row * this.TILE_SIZE;
+              this.ctx.fillStyle = 'rgba(43, 76, 126, 0.45)';
+              this.ctx.fillRect(x + 1, y + 1, this.TILE_SIZE - 2, this.TILE_SIZE - 2);
+              this.ctx.strokeStyle = '#448aff';
+              this.ctx.lineWidth = 2;
+              this.ctx.strokeRect(x + 2, y + 2, this.TILE_SIZE - 4, this.TILE_SIZE - 4);
+            }
+          }
+        }
+      } else if (this.modoAcao === 'atacar') {
+        const alcance = u.classeKey && Main.classes ? (Main.classes[u.classeKey]?.alcance || 1) : 1;
+        for (let row = 0; row < this.ROWS; row++) {
+          for (let col = 0; col < this.COLS; col++) {
+            const dist = this.calcularDistancia(u.x, u.y, col, row);
+            if (dist > 0 && dist <= alcance) {
+              const x = col * this.TILE_SIZE;
+              const y = row * this.TILE_SIZE;
+              this.ctx.fillStyle = 'rgba(122, 43, 43, 0.45)';
+              this.ctx.fillRect(x + 1, y + 1, this.TILE_SIZE - 2, this.TILE_SIZE - 2);
+              this.ctx.strokeStyle = '#ff5252';
+              this.ctx.lineWidth = 2;
+              this.ctx.strokeRect(x + 2, y + 2, this.TILE_SIZE - 4, this.TILE_SIZE - 4);
+            }
           }
         }
       }
     }
 
-    // 3. Destaque em Hover do Mouse
+    // 3. Hover
     if (this.hoverCell) {
       const hx = this.hoverCell.col * this.TILE_SIZE;
       const hy = this.hoverCell.row * this.TILE_SIZE;
-
       this.ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
       this.ctx.fillRect(hx, hy, this.TILE_SIZE, this.TILE_SIZE);
-
       this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
       this.ctx.lineWidth = 2;
       this.ctx.strokeRect(hx + 1, hy + 1, this.TILE_SIZE - 2, this.TILE_SIZE - 2);
     }
 
-    // 4. Desenha os Tokens das Entidades e Barras de Vida
+    // 4. Tokens
     this.entidades.forEach(e => {
       if (e.hpAtual <= 0) return;
 
@@ -173,25 +196,21 @@ const Grid = {
       const cy = e.y * this.TILE_SIZE + this.TILE_SIZE / 2;
       const raio = this.TILE_SIZE / 2 - 8;
 
-      // Anel metálico externo
       this.ctx.beginPath();
       this.ctx.arc(cx, cy, raio + 3, 0, Math.PI * 2);
       this.ctx.fillStyle = e.corBorda || '#e5a93c';
       this.ctx.fill();
 
-      // Fundo do Token
       this.ctx.beginPath();
       this.ctx.arc(cx, cy, raio, 0, Math.PI * 2);
       this.ctx.fillStyle = e.corFundo || '#2b2612';
       this.ctx.fill();
 
-      // Ícone
       this.ctx.font = '28px sans-serif';
       this.ctx.textAlign = 'center';
       this.ctx.textBaseline = 'middle';
       this.ctx.fillText(e.icone || '⚔️', cx, cy + 2);
 
-      // Barra de Vida Flutuante (HP)
       const larguraBarra = this.TILE_SIZE - 12;
       const alturaBarra = 6;
       const bx = e.x * this.TILE_SIZE + 6;
