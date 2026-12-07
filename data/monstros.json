@@ -1,0 +1,50 @@
+[
+  {
+    "id": "goblin",
+    "nome": "Goblin",
+    "hpMax": 7,
+    "ca": 15,
+    "deslocamento": 6,
+    "modIniciativa": 2,
+    "bonusAtaque": 4,
+    "alcance": 1,
+    "dadoDano": "1d6",
+    "bonusDano": 2,
+    "nomeAtaque": "Cimitarra",
+    "corBorda": "#2e7d32",
+    "corFundo": "#1b4d20",
+    "icone": "👺"
+  },
+  {
+    "id": "esqueleto",
+    "nome": "Esqueleto",
+    "hpMax": 13,
+    "ca": 13,
+    "deslocamento": 6,
+    "modIniciativa": 2,
+    "bonusAtaque": 4,
+    "alcance": 4,
+    "dadoDano": "1d6",
+    "bonusDano": 2,
+    "nomeAtaque": "Arco Curto",
+    "corBorda": "#757575",
+    "corFundo": "#303030",
+    "icone": "💀"
+  },
+  {
+    "id": "lobo",
+    "nome": "Lobo",
+    "hpMax": 11,
+    "ca": 13,
+    "deslocamento": 8,
+    "modIniciativa": 2,
+    "bonusAtaque": 4,
+    "alcance": 1,
+    "dadoDano": "2d4",
+    "bonusDano": 2,
+    "nomeAtaque": "Mordida",
+    "corBorda": "#8d6e63",
+    "corFundo": "#3e2723",
+    "icone": "🐺"
+  }
+]
