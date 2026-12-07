@@ -1,0 +1,66 @@
+{
+  "racas": [
+    {
+      "id": "humano",
+      "nome": "Humano",
+      "deslocamento": 9,
+      "bonus_atributos": { "for": 1, "des": 1, "con": 1, "int": 1, "sab": 1, "car": 1 }
+    },
+    {
+      "id": "anao_colina",
+      "nome": "Anão da Colina",
+      "deslocamento": 7.5,
+      "bonus_atributos": { "con": 2, "sab": 1 },
+      "pv_extra_por_nivel": 1
+    },
+    {
+      "id": "elfo_alto",
+      "nome": "Alto Elfo",
+      "deslocamento": 9,
+      "bonus_atributos": { "des": 2, "int": 1 }
+    }
+  ],
+  "classes": [
+    {
+      "id": "guerreiro",
+      "nome": "Guerreiro",
+      "dado_vida": 10,
+      "arma_inicial": "Espada Longa",
+      "bonus_ataque": 5,
+      "dado_dano": 8,
+      "bonus_dano": 3,
+      "ca": 16
+    },
+    {
+      "id": "ladino",
+      "nome": "Ladino",
+      "dado_vida": 8,
+      "arma_inicial": "Rapieira",
+      "bonus_ataque": 5,
+      "dado_dano": 8,
+      "bonus_dano": 3,
+      "ca": 14
+    },
+    {
+      "id": "clerigo",
+      "nome": "Clérigo",
+      "dado_vida": 8,
+      "arma_inicial": "Maça",
+      "bonus_ataque": 4,
+      "dado_dano": 6,
+      "bonus_dano": 2,
+      "ca": 16
+    }
+  ],
+  "monstros": [
+    {
+      "id": "goblin",
+      "nome": "Goblin",
+      "pv": 7,
+      "ca": 15,
+      "bonus_ataque": 4,
+      "dado_dano": 6,
+      "bonus_dano": 2
+    }
+  ]
+}
