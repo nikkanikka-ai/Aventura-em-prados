@@ -1,66 +1,98 @@
 {
-  "racas": [
-    {
-      "id": "humano",
+  "racas": {
+    "humano": {
       "nome": "Humano",
-      "deslocamento": 9,
-      "bonus_atributos": { "for": 1, "des": 1, "con": 1, "int": 1, "sab": 1, "car": 1 }
+      "atributosBonus": { "for": 1, "des": 1, "con": 1, "int": 1, "sab": 1, "car": 1 },
+      "deslocamento": 6,
+      "descricao": "+1 em todos os atributos. Deslocamento: 6 quadrados (9m)."
     },
-    {
-      "id": "anao_colina",
-      "nome": "Anão da Colina",
-      "deslocamento": 7.5,
-      "bonus_atributos": { "con": 2, "sab": 1 },
-      "pv_extra_por_nivel": 1
+    "elfo": {
+      "nome": "Elfo",
+      "atributosBonus": { "for": 0, "des": 2, "con": 0, "int": 1, "sab": 0, "car": 0 },
+      "deslocamento": 6,
+      "descricao": "+2 Destreza, +1 Inteligência. Deslocamento: 6 quadrados (9m)."
     },
-    {
-      "id": "elfo_alto",
-      "nome": "Alto Elfo",
-      "deslocamento": 9,
-      "bonus_atributos": { "des": 2, "int": 1 }
+    "anao": {
+      "nome": "Anão",
+      "atributosBonus": { "for": 0, "des": 0, "con": 2, "int": 0, "sab": 1, "car": 0 },
+      "deslocamento": 5,
+      "descricao": "+2 Constituição, +1 Sabedoria. Deslocamento: 5 quadrados (7.5m)."
     }
-  ],
-  "classes": [
-    {
-      "id": "guerreiro",
+  },
+  "classes": {
+    "guerreiro": {
       "nome": "Guerreiro",
-      "dado_vida": 10,
-      "arma_inicial": "Espada Longa",
-      "bonus_ataque": 5,
-      "dado_dano": 8,
-      "bonus_dano": 3,
-      "ca": 16
+      "dadoVida": 10,
+      "caBase": 16,
+      "atributoAtaque": "for",
+      "alcance": 1,
+      "dadoDano": "1d8",
+      "nomeAtaque": "Ataque com Espada Longa"
     },
-    {
-      "id": "ladino",
-      "nome": "Ladino",
-      "dado_vida": 8,
-      "arma_inicial": "Rapieira",
-      "bonus_ataque": 5,
-      "dado_dano": 8,
-      "bonus_dano": 3,
-      "ca": 14
+    "mago": {
+      "nome": "Mago",
+      "dadoVida": 6,
+      "caBase": 12,
+      "atributoAtaque": "int",
+      "alcance": 5,
+      "dadoDano": "1d10",
+      "nomeAtaque": "Truque: Raio de Fogo"
     },
-    {
-      "id": "clerigo",
+    "clerigo": {
       "nome": "Clérigo",
-      "dado_vida": 8,
-      "arma_inicial": "Maça",
-      "bonus_ataque": 4,
-      "dado_dano": 6,
-      "bonus_dano": 2,
-      "ca": 16
+      "dadoVida": 8,
+      "caBase": 15,
+      "atributoAtaque": "sab",
+      "alcance": 1,
+      "dadoDano": "1d6",
+      "nomeAtaque": "Ataque com Maça"
     }
-  ],
+  },
   "monstros": [
     {
       "id": "goblin",
       "nome": "Goblin",
-      "pv": 7,
+      "hpMax": 7,
       "ca": 15,
-      "bonus_ataque": 4,
-      "dado_dano": 6,
-      "bonus_dano": 2
+      "deslocamento": 6,
+      "modIniciativa": 2,
+      "bonusAtaque": 4,
+      "alcance": 1,
+      "dadoDano": "1d6",
+      "bonusDano": 2,
+      "nomeAtaque": "Cimitarra",
+      "cor": "#2e7d32",
+      "icone": "👺"
+    },
+    {
+      "id": "esqueleto",
+      "nome": "Esqueleto",
+      "hpMax": 13,
+      "ca": 13,
+      "deslocamento": 6,
+      "modIniciativa": 2,
+      "bonusAtaque": 4,
+      "alcance": 4,
+      "dadoDano": "1d6",
+      "bonusDano": 2,
+      "nomeAtaque": "Arco Curto",
+      "cor": "#616161",
+      "icone": "💀"
+    },
+    {
+      "id": "orc",
+      "nome": "Orc",
+      "hpMax": 15,
+      "ca": 13,
+      "deslocamento": 6,
+      "modIniciativa": 1,
+      "bonusAtaque": 5,
+      "alcance": 1,
+      "dadoDano": "1d12",
+      "bonusDano": 3,
+      "nomeAtaque": "Machado Grande",
+      "cor": "#c62828",
+      "icone": "👹"
     }
   ]
 }
