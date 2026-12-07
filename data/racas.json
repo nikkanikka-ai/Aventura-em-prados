@@ -1,0 +1,26 @@
+{
+  "humano": {
+    "nome": "Humano",
+    "atributosBonus": { "for": 1, "des": 1, "con": 1, "int": 1, "sab": 1, "car": 1 },
+    "deslocamentoQuadrados": 6,
+    "descricao": "+1 em todos os atributos. Deslocamento: 6 quadrados (9m)."
+  },
+  "elfo": {
+    "nome": "Elfo",
+    "atributosBonus": { "for": 0, "des": 2, "con": 0, "int": 1, "sab": 0, "car": 0 },
+    "deslocamentoQuadrados": 6,
+    "descricao": "+2 Destreza, +1 Inteligência. Deslocamento: 6 quadrados (9m)."
+  },
+  "anao": {
+    "nome": "Anão",
+    "atributosBonus": { "for": 0, "des": 0, "con": 2, "int": 0, "sab": 1, "car": 0 },
+    "deslocamentoQuadrados": 5,
+    "descricao": "+2 Constituição, +1 Sabedoria. Deslocamento: 5 quadrados (7,5m)."
+  },
+  "halfling": {
+    "nome": "Halfling",
+    "atributosBonus": { "for": 0, "des": 2, "con": 1, "int": 0, "sab": 0, "car": 0 },
+    "deslocamentoQuadrados": 5,
+    "descricao": "+2 Destreza, +1 Constituição. Deslocamento: 5 quadrados (7,5m)."
+  }
+}
