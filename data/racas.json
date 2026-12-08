@@ -3,24 +3,179 @@
     "nome": "Humano",
     "atributosBonus": { "for": 1, "des": 1, "con": 1, "int": 1, "sab": 1, "car": 1 },
     "deslocamentoQuadrados": 6,
-    "descricao": "+1 em todos os atributos. Deslocamento: 6 quadrados (9m)."
+    "visaoNoEscuro": false,
+    "descricao": "Os humanos são a raça mais adaptável e ambiciosa entre as raças comuns. Ganham +1 em todos os valores de habilidade.",
+    "tracos": ["Versatilidade Humana", "Idiomas Adicionais"],
+    "subracas": {
+      "humano_padrao": {
+        "nome": "Humano Padrão",
+        "atributosBonus": { "for": 1, "des": 1, "con": 1, "int": 1, "sab": 1, "car": 1 },
+        "descricao": "+1 em todos os 6 atributos."
+      },
+      "humano_variante": {
+        "nome": "Humano Variante",
+        "atributosBonus": { "escolha1": 1, "escolha2": 1 },
+        "descricao": "+1 em dois atributos à sua escolha, 1 Perícia à escolha e 1 Talento inicial."
+      }
+    }
   },
   "elfo": {
     "nome": "Elfo",
-    "atributosBonus": { "for": 0, "des": 2, "con": 0, "int": 1, "sab": 0, "car": 0 },
+    "atributosBonus": { "des": 2 },
     "deslocamentoQuadrados": 6,
-    "descricao": "+2 Destreza, +1 Inteligência. Deslocamento: 6 quadrados (9m)."
+    "visaoNoEscuro": true,
+    "descricao": "Povo mágico de graça sobrenatural, vivem no mundo sem fazer parte dele completamente. Possuem Visão no Escuro (12 quads/18m) e Sentidos Aguçados.",
+    "tracos": ["Visão no Escuro", "Sentidos Aguçados (Percepção)", "Ancestralidade Feérica (Vantagem contra Encantamento)", "Transe"],
+    "subracas": {
+      "alto_elfo": {
+        "nome": "Alto Elfo",
+        "atributosBonus": { "int": 1 },
+        "descricao": "+1 em Inteligência, Treinamento com Armas Élficas, 1 Truque de Mago à escolha e 1 Idioma adicional."
+      },
+      "elfo_floresta": {
+        "nome": "Elfo da Floresta",
+        "atributosBonus": { "sab": 1 },
+        "deslocamentoQuadrados": 7,
+        "descricao": "+1 em Sabedoria, Treinamento com Armas Élficas, Deslocamento aumentado para 7,5 quads (10,5m) e Máscara da Natureza."
+      },
+      "elfo_negro_drow": {
+        "nome": "Elfo Negro (Drow)",
+        "atributosBonus": { "car": 1 },
+        "visaoNoEscuroSuperior": true,
+        "descricao": "+1 em Carisma, Visão no Escuro Superior (24 quads/36m), Sensibilidade à Luz Solar, Treinamento com Armas Drow e Magia Drow (Globos de Luz)."
+      }
+    }
   },
   "anao": {
     "nome": "Anão",
-    "atributosBonus": { "for": 0, "des": 0, "con": 2, "int": 0, "sab": 1, "car": 0 },
+    "atributosBonus": { "con": 2 },
     "deslocamentoQuadrados": 5,
-    "descricao": "+2 Constituição, +1 Sabedoria. Deslocamento: 5 quadrados (7,5m)."
+    "visaoNoEscuro": true,
+    "descricao": "Reinos esculpidos nas montanhas e determinação inabalável. Possuem Visão no Escuro (12 quads/18m) e Resiliência Anã.",
+    "tracos": ["Visão no Escuro", "Resiliência Anã (Vantagem e Resistência contra Veneno)", "Treinamento Anão com Armas", "Especialização em Rochas"],
+    "subracas": {
+      "anao_colina": {
+        "nome": "Anão da Colina",
+        "atributosBonus": { "sab": 1 },
+        "descricao": "+1 em Sabedoria e Tenacidade Anã (+1 Ponto de Vida máximo por nível)."
+      },
+      "anao_montanha": {
+        "nome": "Anão da Montanha",
+        "atributosBonus": { "for": 2 },
+        "descricao": "+2 em Força e Treinamento Anão com Armaduras (Proficiência com Armaduras Leves e Médias)."
+      }
+    }
   },
   "halfling": {
     "nome": "Halfling",
-    "atributosBonus": { "for": 0, "des": 2, "con": 1, "int": 0, "sab": 0, "car": 0 },
+    "atributosBonus": { "des": 2 },
     "deslocamentoQuadrados": 5,
-    "descricao": "+2 Destreza, +1 Constituição. Deslocamento: 5 quadrados (7,5m)."
+    "visaoNoEscuro": false,
+    "descricao": "Pequenos e prósperos, prezam pelo conforto, paz e laços de família, mas possuem uma sorte inacreditável.",
+    "tracos": ["Sortudo (Relança 1s naturais em d20)", "Corajoso (Vantagem contra Medo)", "Agilidade Halfling (Pode mover-se pelo espaço de criaturas maiores)"],
+    "subracas": {
+      "pes_leves": {
+        "nome": "Pés-Leves",
+        "atributosBonus": { "car": 1 },
+        "descricao": "+1 em Carisma e Furtividade Natural (Pode tentar se esconder atrás de criaturas maiores)."
+      },
+      "robusto": {
+        "nome": "Robusto",
+        "atributosBonus": { "con": 1 },
+        "descricao": "+1 em Constituição e Resiliência dos Robustos (Vantagem e Resistência contra Veneno)."
+      }
+    }
+  },
+  "gnomo": {
+    "nome": "Gnomo",
+    "atributosBonus": { "int": 2 },
+    "deslocamentoQuadrados": 5,
+    "visaoNoEscuro": true,
+    "descricao": "Inventores e ilusionistas vibrantes, mantêm o entusiasmo pela vida e pela descoberta. Possuem Visão no Escuro e Esperteza Gnômica.",
+    "tracos": ["Visão no Escuro", "Esperteza Gnômica (Vantagem em Salvaguardas de INT, SAB e CAR contra Magia)"],
+    "subracas": {
+      "gnomo_floresta": {
+        "nome": "Gnomo da Floresta",
+        "atributosBonus": { "des": 1 },
+        "descricao": "+1 em Destreza, Ilusionista Natural (Aprende o truque Ilusão Menor) e Falar com Bestas Pequenas."
+      },
+      "gnomo_rochas": {
+        "nome": "Gnomo das Rochas",
+        "atributosBonus": { "con": 1 },
+        "descricao": "+1 em Constituição, Conhecimento de Engenheiro e Ferramentas de Tifoneiro (Pode construir engenhocas mecânicas)."
+      }
+    }
+  },
+  "meio_elfo": {
+    "nome": "Meio-Elfo",
+    "atributosBonus": { "car": 2, "escolha1": 1, "escolha2": 1 },
+    "deslocamentoQuadrados": 6,
+    "visaoNoEscuro": true,
+    "descricao": "Caminham entre dois mundos sem pertencer totalmente a nenhum. Combinam a graça élfica com a ambição humana.",
+    "tracos": ["Visão no Escuro", "Ancestralidade Feérica (Vantagem contra Encantamento e Imunidade a Sono Mágico)", "Versatilidade em Perícias (Proficiência em 2 Perícias à escolha)"],
+    "subracas": {}
+  },
+  "meio_orc": {
+    "nome": "Meio-Orc",
+    "atributosBonus": { "for": 2, "con": 1 },
+    "deslocamentoQuadrados": 6,
+    "visaoNoEscuro": true,
+    "descricao": "Combinam a força bruta e fúria orc com a determinação humana. Extremamente tenazes em combate.",
+    "tracos": ["Visão no Escuro", "Ameaçador (Proficiência na perícia Intimidação)", "Resistência Implacável (1x por descanso longo, ao cair a 0 PV, fica com 1 PV)", "Ataques Selvagens (Adiciona +1 dado de dano em acertos críticos)"],
+    "subracas": {}
+  },
+  "draconato": {
+    "nome": "Draconato",
+    "atributosBonus": { "for": 2, "car": 1 },
+    "deslocamentoQuadrados": 6,
+    "visaoNoEscuro": false,
+    "descricao": "Orgulhosos descendentes de dragões, carregam o sopro elemental e o poder de seus ancestrais dracônicos.",
+    "tracos": ["Ancestral Dracônico", "Ataque de Sopro Elemental", "Resistência a Dano Elemental"],
+    "subracas": {
+      "draconato_vermelho": {
+        "nome": "Ancestral Vermelho",
+        "elemento": "Fogo",
+        "sopro": "Cone de 3 quads (4.5m)",
+        "salvaguardaSopro": "DES",
+        "descricao": "Resistência a dano de Fogo. Sopro de Fogo em cone."
+      },
+      "draconato_azul": {
+        "nome": "Ancestral Azul",
+        "elemento": "Eletricidade",
+        "sopro": "Linha de 6 quads (9m)",
+        "salvaguardaSopro": "DES",
+        "descricao": "Resistência a dano de Eletricidade. Sopro elétrico em linha."
+      },
+      "draconato_verde": {
+        "nome": "Ancestral Verde",
+        "elemento": "Veneno",
+        "sopro": "Cone de 3 quads (4.5m)",
+        "salvaguardaSopro": "CON",
+        "descricao": "Resistência a dano de Veneno. Sopro venenoso em cone."
+      },
+      "draconato_negro": {
+        "nome": "Ancestral Negro",
+        "elemento": "Ácido",
+        "sopro": "Linha de 6 quads (9m)",
+        "salvaguardaSopro": "DES",
+        "descricao": "Resistência a dano de Ácido. Sopro de ácido em linha."
+      },
+      "draconato_branco": {
+        "nome": "Ancestral Branco",
+        "elemento": "Frio",
+        "sopro": "Cone de 3 quads (4.5m)",
+        "salvaguardaSopro": "CON",
+        "descricao": "Resistência a dano de Frio. Sopro gélido em cone."
+      }
+    }
+  },
+  "tiefling": {
+    "nome": "Tiefling",
+    "atributosBonus": { "car": 2, "int": 1 },
+    "deslocamentoQuadrados": 6,
+    "visaoNoEscuro": true,
+    "descricao": "Herdeiros de uma linhagem infernal com chifres, cauda e olhos marcantes. Possuem Visão no Escuro, Resistência Infernal e Legado Infernal.",
+    "tracos": ["Visão no Escuro", "Resistência Infernal (Resistência a dano de Fogo)", "Legado Infernal (Aprende os truques Taumaturgia, Repreensão Infernal e Escuridão)"],
+    "subracas": {}
   }
 }
