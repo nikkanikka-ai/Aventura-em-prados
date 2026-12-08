@@ -9,7 +9,6 @@
   --danger: #e53935;
   --info: #448aff;
 
-  /* Cores de Pergaminho e Mapa */
   --parchment-bg: #e3d1b0;
   --parchment-dark: #cbb287;
   --parchment-border: #6d4c27;
@@ -42,9 +41,7 @@ body {
   position: relative;
 }
 
-/* ===================================================
-   TELA DE MENU PRINCIPAL (PERGAMINHO & MAPA)
-   =================================================== */
+/* TELA DE MENU & PERGAMINHO */
 .tela-menu-container {
   display: flex;
   justify-content: center;
@@ -68,7 +65,6 @@ body {
   overflow: hidden;
 }
 
-/* Desenho do Mapa no Fundo do Pergaminho */
 .mapa-fundo-svg {
   position: absolute;
   top: 0;
@@ -135,13 +131,85 @@ body {
   font-size: 1.1rem;
 }
 
-.btn-menu.btn-destaque:hover {
-  background: linear-gradient(to bottom, #b3772d, #784a0f);
+/* FORMULÁRIO DA CRIAÇÃO DE FICHA */
+.criacao-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: left;
+  margin-top: 15px;
 }
 
-/* ===================================================
-   MODAIS DA TELA INICIAL
-   =================================================== */
+.form-group-p {
+  margin-bottom: 12px;
+}
+
+.form-group-p label {
+  display: block;
+  font-weight: bold;
+  color: #4a2a11;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.form-group-p input, .form-group-p select {
+  width: 100%;
+  padding: 8px 10px;
+  background: #f7ede0;
+  border: 1px solid #8c5d35;
+  color: #2c1d11;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.grid-atributos-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.attr-box-input {
+  text-align: center;
+  background: #ecdcc8;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #aa835c;
+}
+
+.attr-box-input label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #4a2a11;
+  display: block;
+}
+
+.attr-box-input input {
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+}
+
+.preview-card-p {
+  background: #f2e3cf;
+  border: 1px solid #a67c52;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.stats-linha {
+  display: flex;
+  justify-content: space-around;
+  font-weight: bold;
+  color: #4a2a11;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #cbb287;
+  padding-bottom: 6px;
+}
+
+/* MODAIS */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -194,24 +262,7 @@ body {
   cursor: pointer;
 }
 
-.modal-fechar:hover {
-  color: var(--danger);
-}
-
-.nota-item h4 {
-  color: #6d4c27;
-  margin-bottom: 6px;
-}
-
-.nota-item ul {
-  margin-left: 20px;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-/* ===================================================
-   LAYOUT DO JOGO (TABULEIRO & CANVAS)
-   =================================================== */
+/* LAYOUT DO TABULEIRO */
 .game-header {
   display: flex;
   align-items: baseline;
@@ -330,10 +381,6 @@ body {
   color: var(--text-main);
 }
 
-.btn-secondary:hover:not(:disabled) {
-  background-color: #323244;
-}
-
 .log-box {
   display: flex;
   flex-direction: column;
@@ -366,6 +413,9 @@ body {
 
 @media (max-width: 960px) {
   .game-layout {
+    grid-template-columns: 1fr;
+  }
+  .criacao-layout {
     grid-template-columns: 1fr;
   }
 }
