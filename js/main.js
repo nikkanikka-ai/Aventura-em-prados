@@ -9,10 +9,11 @@ const Main = {
   subclasses: null,
   monstros: null,
   heroi: null,
+  dadosCarregados: false,
 
   async init() {
     try {
-      Grid.adicionarLog("Carregando arquivos de regras (JSON)...");
+      Grid.adicionarLog("Carregando banco de dados de D&D 5e...");
       
       const [resRacas, resClasses, resSubclasses, resMonstros] = await Promise.all([
         fetch('./data/racas.json'),
@@ -26,7 +27,8 @@ const Main = {
       this.subclasses = await resSubclasses.json();
       this.monstros = await resMonstros.json();
 
-      Grid.adicionarLog("Regras completas de D&D 5e carregadas!");
+      this.dadosCarregados = true;
+      Grid.adicionarLog("Todas as regras e classes carregadas!");
     } catch (e) {
       console.error("Erro ao carregar dados do jogo:", e);
       Grid.adicionarLog("Erro ao carregar arquivos JSON na pasta data/.");
@@ -66,5 +68,5 @@ const Main = {
 };
 
 window.addEventListener('DOMContentLoaded', () => {
-  setTimeout(() => Main.init(), 100);
+  Main.init();
 });
