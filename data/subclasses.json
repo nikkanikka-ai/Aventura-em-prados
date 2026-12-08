@@ -1,0 +1,52 @@
+{
+  "campeao": {
+    "nome": "Campeão",
+    "classePai": "guerreiro",
+    "descricao": "Focado no aperfeiçoamento da força física e acertos críticos aprimorados (Crítico em 19 ou 20)."
+  },
+  "mestre_batalha": {
+    "nome": "Mestre de Batalha",
+    "classePai": "guerreiro",
+    "descricao": "Especialista em manobras táticas de combate no grid usando Dados de Superioridade."
+  },
+  "cavaleiro_misterioso": {
+    "nome": "Cavaleiro Místico",
+    "classePai": "guerreiro",
+    "descricao": "Combina técnicas de combate marcial com magias arcanas de Evocação e Abjuração."
+  },
+  "assassino": {
+    "nome": "Assassino",
+    "classePai": "ladino",
+    "descricao": "Especialista em emboscadas, disfarces e acertos críticos mortais contra alvos surpresos."
+  },
+  "ladrao": {
+    "nome": "Ladrão",
+    "classePai": "ladino",
+    "descricao": "Aprimora a agilidade, prestidigitação e capacidade de usar objetos mágicos rapidamente."
+  },
+  "trapaceiro_arcano": {
+    "nome": "Trapaceiro Arcano",
+    "classePai": "ladino",
+    "descricao": "Combina furtividade e perícias com ilusões, encantamentos e Mão Mágica invisível."
+  },
+  "dominio_vida": {
+    "nome": "Domínio da Vida",
+    "classePai": "clerigo",
+    "descricao": "Focado na preservação da vida, concede cura divina potente e armaduras pesadas."
+  },
+  "dominio_guerra": {
+    "nome": "Domínio da Guerra",
+    "classePai": "clerigo",
+    "descricao": "Abençoado por deuses da batalha, concede ataques adicionais e bônus de precisão."
+  },
+  "escola_evocacao": {
+    "nome": "Escola de Evocação",
+    "classePai": "mago",
+    "descricao": "Especialista em magias elementais devastadoras, esculpindo feitiços para não atingir aliados."
+  },
+  "escola_ilusao": {
+    "nome": "Escola de Ilusão",
+    "classePai": "mago",
+    "descricao": "Mestre em enganar os sentidos e alterar a percepção dos inimigos com sombras e luzes."
+  }
+}
