@@ -1,9 +1,13 @@
 /**
  * js/criacao.js
- * Gerencia a tela de criação de personagem e distribuição de ficha D&D 5e (2014).
+ * Gerencia a criação de personagem com Compra de 27 Pontos oficiais de D&D 5e.
  */
 
 const Criacao = {
+  // Custo em pontos para valores de 8 a 15
+  tabelaCustos: { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 },
+  atributosValores: { for: 8, des: 8, con: 8, int: 8, sab: 8, car: 8 },
+
   init() {
     this.povoarSelects();
   },
@@ -11,7 +15,7 @@ const Criacao = {
   povoarSelects() {
     const selectRaca = document.getElementById('criacao-raca');
     const selectClasse = document.getElementById('criacao-classe');
-    if (!selectRaca || !selectClasse) return;
+    if (!selectRaca || !selectClasse || !Main.racas || !Main.classes) return;
 
     selectRaca.innerHTML = '';
     selectClasse.innerHTML = '';
@@ -26,7 +30,7 @@ const Criacao = {
 
     this.atualizarSubracas();
     this.atualizarSubclasses();
-    this.atualizarPreview();
+    this.atualizarPontosAtributos();
   },
 
   atualizarSubracas() {
@@ -45,7 +49,7 @@ const Criacao = {
       boxSubraca.style.display = 'none';
       selectSubraca.innerHTML = '';
     }
-    this.atualizarPreview();
+    this.atualizarPontosAtributos();
   },
 
   atualizarSubclasses() {
@@ -66,10 +70,42 @@ const Criacao = {
       boxSubclasse.style.display = 'none';
       selectSubclasse.innerHTML = '';
     }
-    this.atualizarPreview();
+    this.atualizarPontosAtributos();
   },
 
-  atualizarPreview() {
+  alterarAtributo(atr, delta) {
+    const valorAtual = this.atributosValores[atr];
+    const novoValor = valorAtual + delta;
+
+    if (novoValor < 8 || novoValor > 15) return; // Mínimo 8, máximo 15 na criação base
+
+    this.atributosValores[atr] = novoValor;
+    this.atualizarPontosAtributos();
+  },
+
+  atualizarPontosAtributos() {
+    let pontosGastos = 0;
+    for (let atr in this.atributosValores) {
+      pontosGastos += this.tabelaCustos[this.atributosValores[atr]];
+    }
+
+    const pontosRestantes = 27 - pontosGastos;
+    const elPontos = document.getElementById('pontos-restantes');
+    if (elPontos) {
+      elPontos.innerText = pontosRestantes;
+      elPontos.style.color = pontosRestantes < 0 ? '#e53935' : '#4a2a11';
+    }
+
+    // Atualiza exibição dos números na tela
+    for (let atr in this.atributosValores) {
+      const elVal = document.getElementById(`val-attr-${atr}`);
+      if (elVal) elVal.innerText = this.atributosValores[atr];
+    }
+
+    this.atualizarPreview(pontosRestantes);
+  },
+
+  atualizarPreview(pontosRestantes = 27) {
     const racaKey = document.getElementById('criacao-raca')?.value;
     const classeKey = document.getElementById('criacao-classe')?.value;
     if (!racaKey || !classeKey || !Main.racas || !Main.classes) return;
@@ -77,11 +113,18 @@ const Criacao = {
     const raca = Main.racas[racaKey];
     const classe = Main.classes[classeKey];
 
-    const conVal = parseInt(document.getElementById('attr-con')?.value || 14);
-    const desVal = parseInt(document.getElementById('attr-des')?.value || 14);
+    const subracaKey = document.getElementById('criacao-subraca')?.value || '';
+    const bonusRaca = raca.atributosBonus || {};
+    const bonusSubraca = (raca.subracas && raca.subracas[subracaKey]) ? raca.subracas[subracaKey].atributosBonus || {} : {};
 
-    const modCon = Ficha.calcularModificador(conVal);
-    const modDes = Ficha.calcularModificador(desVal);
+    // Atributos totais com bônus raciais
+    const atrFinais = {};
+    for (let atr in this.atributosValores) {
+      atrFinais[atr] = this.atributosValores[atr] + (bonusRaca[atr] || 0) + (bonusSubraca[atr] || 0);
+    }
+
+    const modCon = Ficha.calcularModificador(atrFinais.con);
+    const modDes = Ficha.calcularModificador(atrFinais.des);
 
     const hpMax = Ficha.calcularPVMaximo(classe.dadoVida, modCon, 1);
     const ca = Ficha.calcularCA(classe.caBase, modDes);
@@ -91,6 +134,12 @@ const Criacao = {
     document.getElementById('preview-dv').innerText = `d${classe.dadoVida}`;
     document.getElementById('desc-raca').innerText = raca.descricao || '';
     document.getElementById('desc-classe').innerText = classe.descricao || '';
+
+    // Desabilitar botão se pontos forem inválidos
+    const btnConfirmar = document.getElementById('btn-confirmar-criacao');
+    if (btnConfirmar) {
+      btnConfirmar.disabled = pontosRestantes < 0;
+    }
   },
 
   confirmarCriacao() {
@@ -103,22 +152,12 @@ const Criacao = {
     const raca = Main.racas[racaKey];
     const classe = Main.classes[classeKey];
 
-    const atributosBase = {
-      for: parseInt(document.getElementById('attr-for').value),
-      des: parseInt(document.getElementById('attr-des').value),
-      con: parseInt(document.getElementById('attr-con').value),
-      int: parseInt(document.getElementById('attr-int').value),
-      sab: parseInt(document.getElementById('attr-sab').value),
-      car: parseInt(document.getElementById('attr-car').value)
-    };
-
     const bonusRaca = raca.atributosBonus || {};
     const bonusSubraca = (raca.subracas && raca.subracas[subracaKey]) ? raca.subracas[subracaKey].atributosBonus || {} : {};
 
-    const atributosFinais = { ...atributosBase };
-    for (let atr in atributosFinais) {
-      if (bonusRaca[atr]) atributosFinais[atr] += bonusRaca[atr];
-      if (bonusSubraca[atr]) atributosFinais[atr] += bonusSubraca[atr];
+    const atributosFinais = {};
+    for (let atr in this.atributosValores) {
+      atributosFinais[atr] = this.atributosValores[atr] + (bonusRaca[atr] || 0) + (bonusSubraca[atr] || 0);
     }
 
     const heroi = Ficha.criarEntidade({
