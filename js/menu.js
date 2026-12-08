@@ -10,12 +10,23 @@ const Menu = {
 
   novoJogo() {
     const telaMenu = document.getElementById('tela-menu');
-    const layoutJogo = document.getElementById('game-layout');
+    const telaCriacao = document.getElementById('tela-criacao');
 
     if (telaMenu) telaMenu.style.display = 'none';
-    if (layoutJogo) layoutJogo.style.display = 'grid';
+    if (telaCriacao) {
+      telaCriacao.style.display = 'flex';
+      Criacao.povoarSelects();
+    }
+  },
 
-    Grid.adicionarLog("🎮 Novo Jogo iniciado a partir do Menu Principal!");
+  voltarMenu() {
+    const telaMenu = document.getElementById('tela-menu');
+    const telaCriacao = document.getElementById('tela-criacao');
+    const layoutJogo = document.getElementById('game-layout');
+
+    if (telaCriacao) telaCriacao.style.display = 'none';
+    if (layoutJogo) layoutJogo.style.display = 'none';
+    if (telaMenu) telaMenu.style.display = 'flex';
   },
 
   continuar() {
@@ -24,23 +35,19 @@ const Menu = {
       alert("Carregando último jogo salvo...");
       this.novoJogo();
     } else {
-      alert("Nenhum jogo salvo encontrado. Iniciando um Novo Jogo!");
+      alert("Nenhum jogo salvo encontrado. Redirecionando para Novo Jogo!");
       this.novoJogo();
     }
   },
 
   abrirModal(modalId) {
     const modal = document.getElementById(modalId);
-    if (modal) {
-      modal.classList.add('ativo');
-    }
+    if (modal) modal.classList.add('ativo');
   },
 
   fecharModal(modalId) {
     const modal = document.getElementById(modalId);
-    if (modal) {
-      modal.classList.remove('ativo');
-    }
+    if (modal) modal.classList.remove('ativo');
   },
 
   carregarNotasAtualizacao() {
@@ -49,12 +56,11 @@ const Menu = {
 
     container.innerHTML = `
       <div class="nota-item">
-        <h4>v0.5.0 - Atualização da Interface Tática</h4>
+        <h4>v0.6.0 - Criador de Personagens D&D 5e</h4>
         <ul>
-          <li>Adicionado Menu Principal com estilo de pergaminho antigo.</li>
-          <li>Sistema de mapas 2D em HTML5 Canvas de 12x10 quadrados.</li>
-          <li>Iniciativa, movimentação e ataques D&D 5e (2014) operacionais.</li>
-          <li>Suporte modular com estatísticas JSON de raças, classes e monstros.</li>
+          <li>Inclusão de todas as 9 Raças e 12 Classes oficiais do Livro do Jogador (2014).</li>
+          <li>Suporte a Subraças e Subclasses com bônus raciais e PVs dinâmicos.</li>
+          <li>Ficha interativa conectada diretamente ao mapa tático no Canvas.</li>
         </ul>
       </div>
     `;
