@@ -9,25 +9,58 @@
 <body>
 
   <div class="app-container">
-    <header class="game-header">
-      <h1>Aventura em Prados</h1>
-      <span class="sub-title">RPG Tático D&D 5e (2014)</span>
-    </header>
 
-    <main class="game-layout">
-      <!-- Tabuleiro Canvas 2D (12x10) -->
+    <!-- ===================================================
+         TELA DE MENU PRINCIPAL (PERGAMINHO & MAPA)
+         =================================================== -->
+    <div id="tela-menu" class="tela-menu-container">
+      <div class="pergaminho-card">
+        
+        <!-- Desenho Vetorial de Mapa de Fundo -->
+        <svg class="mapa-fundo-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Linhas de Rosa dos Ventos e Grade Marítima -->
+          <circle cx="250" cy="250" r="200" fill="none" stroke="#2c1d11" stroke-width="1.5" stroke-dasharray="6,6"/>
+          <circle cx="250" cy="250" r="140" fill="none" stroke="#2c1d11" stroke-width="1"/>
+          <path d="M 250 10 L 250 490 M 10 250 L 490 250" stroke="#2c1d11" stroke-width="1"/>
+          <!-- Montanhas Desenhadas -->
+          <path d="M 50 350 L 90 280 L 130 350 L 170 290 L 220 350 Z" fill="none" stroke="#2c1d11" stroke-width="2"/>
+          <path d="M 300 150 L 340 90 L 380 150 L 420 100 L 460 150 Z" fill="none" stroke="#2c1d11" stroke-width="2"/>
+          <!-- Rio -->
+          <path d="M 100 50 Q 200 180 250 250 T 400 450" fill="none" stroke="#2c1d11" stroke-width="3"/>
+        </svg>
+
+        <header class="menu-header">
+          <h1>Aventura em Prados</h1>
+          <span class="sub-title">RPG Tático D&D 5e (2014)</span>
+        </header>
+
+        <div class="menu-botoes">
+          <button class="btn-menu btn-destaque" onclick="Menu.novoJogo()">⚔️ Novo Jogo</button>
+          <button class="btn-menu" onclick="Menu.continuar()">📜 Continuar</button>
+          <button class="btn-menu" onclick="Menu.abrirModal('modal-saves')">💾 Jogos Salvos</button>
+          <button class="btn-menu" onclick="Menu.abrirModal('modal-herois')">🛡️ Heróis</button>
+          <button class="btn-menu" onclick="Menu.abrirModal('modal-opcoes')">⚙️ Opções</button>
+          <button class="btn-menu" onclick="Menu.abrirModal('modal-notas')">📋 Notas de Atualização</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================================================
+         LAYOUT DO TABULEIRO DE JOGO (OCULTO INICIALMENTE)
+         =================================================== -->
+    <main id="game-layout" class="game-layout" style="display: none;">
       <section class="canvas-section">
         <div class="canvas-wrapper">
           <canvas id="mapaCanvas" width="768" height="640"></canvas>
         </div>
       </section>
 
-      <!-- Painel Lateral: Info e Controles -->
       <aside class="sidebar">
         <div class="panel-box">
           <h2 id="turno-titulo">Aguardando Início...</h2>
           <div id="status-unidade" class="status-card">
-            <p class="placeholder-text">Clique em qualquer quadrado do tabuleiro para testar a interatividade do Canvas.</p>
+            <p class="placeholder-text">Clique em qualquer quadrado do tabuleiro para ver as estatísticas.</p>
           </div>
           
           <div class="action-buttons">
@@ -40,11 +73,57 @@
         <div class="panel-box log-box">
           <h3>Registro de Combate</h3>
           <div id="combat-log" class="log-content">
-            <div class="log-entry system">Sistema inicializado. Motor de dados e fichas D&D 5e prontos.</div>
+            <div class="log-entry system">Jogo carregado. Bem-vindo a Prados!</div>
           </div>
         </div>
       </aside>
     </main>
+
+    <!-- ===================================================
+         JANELAS MODAIS DO MENU
+         =================================================== -->
+    <!-- Modal: Jogos Salvos -->
+    <div id="modal-saves" class="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-fechar" onclick="Menu.fecharModal('modal-saves')">&times;</button>
+        <h3>💾 Jogos Salvos</h3>
+        <p style="font-size:0.9rem; color:#555;">Nenhum arquivo de save local encontrado no momento.</p>
+      </div>
+    </div>
+
+    <!-- Modal: Heróis -->
+    <div id="modal-herois" class="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-fechar" onclick="Menu.fecharModal('modal-herois')">&times;</button>
+        <h3>🛡️ Heróis Disponíveis</h3>
+        <ul style="margin-left: 20px; font-size:0.95rem; line-height:1.6;">
+          <li><strong>Valen, o Bravo</strong> — Humano Guerreiro (Espada Longa & Escudo)</li>
+          <li><strong>Eldrin</strong> — Elfo Mago (Truques Arcanos)</li>
+          <li><strong>Kaelen</strong> — Anão Clérigo (Maça & Magia Sagrada)</li>
+          <li><strong>Soren</strong> — Halfling Ladino (Adagas & Furtividade)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Modal: Opções -->
+    <div id="modal-opcoes" class="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-fechar" onclick="Menu.fecharModal('modal-opcoes')">&times;</button>
+        <h3>⚙️ Opções do Jogo</h3>
+        <p style="font-size:0.95rem; margin-bottom:10px;">🔊 Volume dos Efeitos: 100%</p>
+        <p style="font-size:0.95rem;">⚡ Velocidade de Animação das Unidades: Normal</p>
+      </div>
+    </div>
+
+    <!-- Modal: Notas de Atualização -->
+    <div id="modal-notas" class="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-fechar" onclick="Menu.fecharModal('modal-notas')">&times;</button>
+        <h3>📋 Notas de Atualização</h3>
+        <div id="conteudo-notas"></div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Scripts do Jogo (na ordem correta de dependência) -->
@@ -52,6 +131,7 @@
   <script src="js/ficha.js"></script>
   <script src="js/grid.js"></script>
   <script src="js/combate.js"></script>
+  <script src="js/menu.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
