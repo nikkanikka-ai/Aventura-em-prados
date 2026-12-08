@@ -6,6 +6,7 @@
 const Main = {
   racas: null,
   classes: null,
+  subclasses: null,
   monstros: null,
   heroi: null,
 
@@ -13,52 +14,27 @@ const Main = {
     try {
       Grid.adicionarLog("Carregando arquivos de regras (JSON)...");
       
-      const [resRacas, resClasses, resMonstros] = await Promise.all([
+      const [resRacas, resClasses, resSubclasses, resMonstros] = await Promise.all([
         fetch('./data/racas.json'),
         fetch('./data/classes.json'),
+        fetch('./data/subclasses.json'),
         fetch('./data/monstros.json')
       ]);
 
       this.racas = await resRacas.json();
       this.classes = await resClasses.json();
+      this.subclasses = await resSubclasses.json();
       this.monstros = await resMonstros.json();
 
-      Grid.adicionarLog("Regras carregadas com sucesso!");
-      this.iniciarPartidaTeste();
+      Grid.adicionarLog("Regras completas de D&D 5e carregadas!");
     } catch (e) {
       console.error("Erro ao carregar dados do jogo:", e);
       Grid.adicionarLog("Erro ao carregar arquivos JSON na pasta data/.");
     }
   },
 
-  iniciarPartidaTeste() {
-    const racaHumano = this.racas.humano;
-    const classeGuerreiro = this.classes.guerreiro;
-
-    const atributosHeroi = {
-      for: 14 + racaHumano.atributosBonus.for,
-      des: 14 + racaHumano.atributosBonus.des,
-      con: 14 + racaHumano.atributosBonus.con,
-      int: 10 + racaHumano.atributosBonus.int,
-      sab: 12 + racaHumano.atributosBonus.sab,
-      car: 8 + racaHumano.atributosBonus.car
-    };
-
-    this.heroi = Ficha.criarEntidade({
-      id: 'heroi-1',
-      nome: 'Valen, o Bravo',
-      tipo: 'jogador',
-      racakey: 'humano',
-      classeKey: 'guerreiro',
-      atributos: atributosHeroi,
-      dadoVida: classeGuerreiro.dadoVida,
-      caBase: classeGuerreiro.caBase,
-      deslocamentoQuadrados: racaHumano.deslocamentoQuadrados,
-      icone: '⚔️',
-      corBorda: '#e5a93c',
-      corFundo: '#2b2612'
-    });
-
+  iniciarPartidaComHeroi(heroiCriado) {
+    this.heroi = heroiCriado;
     this.heroi.x = 1;
     this.heroi.y = 7;
 
