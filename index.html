@@ -10,23 +10,13 @@
 
   <div class="app-container">
 
-    <!-- ===================================================
-         TELA DE MENU PRINCIPAL (PERGAMINHO & MAPA)
-         =================================================== -->
+    <!-- MENU PRINCIPAL -->
     <div id="tela-menu" class="tela-menu-container">
       <div class="pergaminho-card">
-        
-        <!-- Desenho Vetorial de Mapa de Fundo -->
         <svg class="mapa-fundo-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-          <!-- Linhas de Rosa dos Ventos e Grade Marítima -->
           <circle cx="250" cy="250" r="200" fill="none" stroke="#2c1d11" stroke-width="1.5" stroke-dasharray="6,6"/>
-          <circle cx="250" cy="250" r="140" fill="none" stroke="#2c1d11" stroke-width="1"/>
           <path d="M 250 10 L 250 490 M 10 250 L 490 250" stroke="#2c1d11" stroke-width="1"/>
-          <!-- Montanhas Desenhadas -->
           <path d="M 50 350 L 90 280 L 130 350 L 170 290 L 220 350 Z" fill="none" stroke="#2c1d11" stroke-width="2"/>
-          <path d="M 300 150 L 340 90 L 380 150 L 420 100 L 460 150 Z" fill="none" stroke="#2c1d11" stroke-width="2"/>
-          <!-- Rio -->
-          <path d="M 100 50 Q 200 180 250 250 T 400 450" fill="none" stroke="#2c1d11" stroke-width="3"/>
         </svg>
 
         <header class="menu-header">
@@ -42,13 +32,78 @@
           <button class="btn-menu" onclick="Menu.abrirModal('modal-opcoes')">⚙️ Opções</button>
           <button class="btn-menu" onclick="Menu.abrirModal('modal-notas')">📋 Notas de Atualização</button>
         </div>
-
       </div>
     </div>
 
-    <!-- ===================================================
-         LAYOUT DO TABULEIRO DE JOGO (OCULTO INICIALMENTE)
-         =================================================== -->
+    <!-- TELA DE CRIAÇÃO DE PERSONAGEM -->
+    <div id="tela-criacao" class="tela-menu-container" style="display: none;">
+      <div class="pergaminho-card" style="max-width: 820px;">
+        <header class="menu-header">
+          <h2>Criar seu Herói</h2>
+          <span class="sub-title">Crie sua ficha oficial de D&D 5e (Nível 1)</span>
+        </header>
+
+        <div class="criacao-layout">
+          <!-- Coluna 1: Opções de Ficha -->
+          <div class="col-form">
+            <div class="form-group-p">
+              <label for="criacao-nome">Nome do Personagem:</label>
+              <input type="text" id="criacao-nome" value="Valen" placeholder="Ex: Valen, o Bravo">
+            </div>
+
+            <div class="form-group-p">
+              <label for="criacao-raca">Raça:</label>
+              <select id="criacao-raca" onchange="Criacao.atualizarSubracas()"></select>
+            </div>
+
+            <div id="box-subraca" class="form-group-p" style="display: none;">
+              <label for="criacao-subraca">Subraça:</label>
+              <select id="criacao-subraca" onchange="Criacao.atualizarPreview()"></select>
+            </div>
+
+            <div class="form-group-p">
+              <label for="criacao-classe">Classe:</label>
+              <select id="criacao-classe" onchange="Criacao.atualizarSubclasses()"></select>
+            </div>
+
+            <div id="box-subclasse" class="form-group-p" style="display: none;">
+              <label for="criacao-subclasse">Subclasse Inicial:</label>
+              <select id="criacao-subclasse" onchange="Criacao.atualizarPreview()"></select>
+            </div>
+
+            <label style="font-weight: bold; color: #4a2a11; font-size:0.85rem;">Atributos Iniciais (Base):</label>
+            <div class="grid-atributos-inputs">
+              <div class="attr-box-input"><label>FOR</label><input type="number" id="attr-for" value="15" min="8" max="18" onchange="Criacao.atualizarPreview()"></div>
+              <div class="attr-box-input"><label>DES</label><input type="number" id="attr-des" value="14" min="8" max="18" onchange="Criacao.atualizarPreview()"></div>
+              <div class="attr-box-input"><label>CON</label><input type="number" id="attr-con" value="13" min="8" max="18" onchange="Criacao.atualizarPreview()"></div>
+              <div class="attr-box-input"><label>INT</label><input type="number" id="attr-int" value="12" min="8" max="18" onchange="Criacao.atualizarPreview()"></div>
+              <div class="attr-box-input"><label>SAB</label><input type="number" id="attr-sab" value="10" min="8" max="18" onchange="Criacao.atualizarPreview()"></div>
+              <div class="attr-box-input"><label>CAR</label><input type="number" id="attr-car" value="8" min="8" max="18" onchange="Criacao.atualizarPreview()"></div>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Preview da Ficha -->
+          <div class="col-preview">
+            <div class="preview-card-p">
+              <div class="stats-linha">
+                <span>❤️ PV: <strong id="preview-hp">--</strong></span>
+                <span>🛡️ CA: <strong id="preview-ca">--</strong></span>
+                <span>🎲 Dado Vida: <strong id="preview-dv">--</strong></span>
+              </div>
+              <p style="margin-bottom: 8px;"><strong>Traço Racial:</strong> <span id="desc-raca">--</span></p>
+              <p><strong>Descrição da Classe:</strong> <span id="desc-classe">--</span></p>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+              <button class="btn-menu" style="flex:1;" onclick="Menu.voltarMenu()">Voltar</button>
+              <button class="btn-menu btn-destaque" style="flex:2;" onclick="Criacao.confirmarCriacao()">Iniciar Batalha ⚔️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAYOUT DO JOGO -->
     <main id="game-layout" class="game-layout" style="display: none;">
       <section class="canvas-section">
         <div class="canvas-wrapper">
@@ -79,10 +134,7 @@
       </aside>
     </main>
 
-    <!-- ===================================================
-         JANELAS MODAIS DO MENU
-         =================================================== -->
-    <!-- Modal: Jogos Salvos -->
+    <!-- MODAIS -->
     <div id="modal-saves" class="modal-overlay">
       <div class="modal-box">
         <button class="modal-fechar" onclick="Menu.fecharModal('modal-saves')">&times;</button>
@@ -91,31 +143,22 @@
       </div>
     </div>
 
-    <!-- Modal: Heróis -->
     <div id="modal-herois" class="modal-overlay">
       <div class="modal-box">
         <button class="modal-fechar" onclick="Menu.fecharModal('modal-herois')">&times;</button>
-        <h3>🛡️ Heróis Disponíveis</h3>
-        <ul style="margin-left: 20px; font-size:0.95rem; line-height:1.6;">
-          <li><strong>Valen, o Bravo</strong> — Humano Guerreiro (Espada Longa & Escudo)</li>
-          <li><strong>Eldrin</strong> — Elfo Mago (Truques Arcanos)</li>
-          <li><strong>Kaelen</strong> — Anão Clérigo (Maça & Magia Sagrada)</li>
-          <li><strong>Soren</strong> — Halfling Ladino (Adagas & Furtividade)</li>
-        </ul>
+        <h3>🛡️ Heróis Criados</h3>
+        <p style="font-size:0.9rem; color:#555;">Utilize a opção 'Novo Jogo' para criar fichas personalizadas com regras oficiais de D&D 5e.</p>
       </div>
     </div>
 
-    <!-- Modal: Opções -->
     <div id="modal-opcoes" class="modal-overlay">
       <div class="modal-box">
         <button class="modal-fechar" onclick="Menu.fecharModal('modal-opcoes')">&times;</button>
         <h3>⚙️ Opções do Jogo</h3>
-        <p style="font-size:0.95rem; margin-bottom:10px;">🔊 Volume dos Efeitos: 100%</p>
-        <p style="font-size:0.95rem;">⚡ Velocidade de Animação das Unidades: Normal</p>
+        <p style="font-size:0.95rem;">🔊 Volume dos Efeitos: 100%</p>
       </div>
     </div>
 
-    <!-- Modal: Notas de Atualização -->
     <div id="modal-notas" class="modal-overlay">
       <div class="modal-box">
         <button class="modal-fechar" onclick="Menu.fecharModal('modal-notas')">&times;</button>
@@ -126,11 +169,12 @@
 
   </div>
 
-  <!-- Scripts do Jogo (na ordem correta de dependência) -->
+  <!-- Scripts do Jogo (na ordem correta) -->
   <script src="js/dados.js"></script>
   <script src="js/ficha.js"></script>
   <script src="js/grid.js"></script>
   <script src="js/combate.js"></script>
+  <script src="js/criacao.js"></script>
   <script src="js/menu.js"></script>
   <script src="js/main.js"></script>
 </body>
